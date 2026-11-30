@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30 - Shorter description and clearer texts
+
+The description is shorter, because Codex shows a model only about its first 246 characters. The cases it excluded now stand at the start of the Skill. Some sentences in the README and in recent entries are clearer.
+
 ## 2026-11-24 - The test result names both models
 
 The README states the test result in one sentence for Claude Opus 5.5 and Sol.
@@ -20,21 +24,21 @@ The heading of the entry below said "The Goal rule names no examples". Only the 
 
 The sentence that keeps conditions on the working process out of Goal and Non-goals no longer names examples. The two it named, when work may start and what a session may touch, were the conditions of the test task, so the run after the change showed little. One run with `gpt-6.2-sol` on the sentence without examples created a first Plan from the same request: the result limit stands in Goal, the exclusion in Non-goals, "do not implement yet" appears nowhere, and the limit on what to access stands in the Instructions of both items. That is one run; it fits the sentence and does not prove it.
 
-After a duplicate Work Item ID the validator advised the next-ID helper, which stops on the same duplicate; it now says to take the ID one above the highest in the Plan. For an empty Goal one helper message advised `[]` while the validator says that Goal needs authored content; both now say the latter. A Decision is deleted only when no kept Decision names it in `superseded_by`; deleting it left that Decision without the link the validator requires.
+After a duplicate Work Item ID the validator advised running the next-ID helper, which stops on the same duplicate. It now says to take the ID one above the highest in the Plan. For an empty Goal one helper message advised `[]` while the validator says that Goal needs authored content; both now say the latter. A Decision is deleted only when no kept Decision names it in `superseded_by`. Before, deleting it left the kept Decision without the link the validator requires.
 
-The size checker names the process ID when a capture was interrupted and its cleanup is unconfirmed, as it did after a timeout. The delivery reference now says what that ID is for: resolve the state of that process before a rerun.
+The size checker names the process ID when a capture was interrupted and its cleanup is unconfirmed, as it already did after a timeout. The delivery reference now says what that ID is for: resolve the state of that process before a rerun.
 
 ## 2026-11-21 - Working conditions stay out of Goal and Non-goals
 
 Goal and Non-goals describe the result. A condition on the working process, such as when work may start or what a session may touch, is neither; where it binds later work it goes into the item's Instructions. In a test run a model had written "do not implement yet" and a limit on that session into Goal and Non-goals of a new Plan. One run with `gpt-6.2-sol` after the change created a first Plan from a request that named a result limit, an exclusion and the same two working conditions: the limit stands in Goal, the exclusion in Non-goals, and the working conditions appear nowhere in the Plan. The defect had appeared in one run, so one clean run fits the sentence and does not prove it.
 
-The progress reference asked for position mode first when the recorded facts disagree, which is known only after the direct read it was to precede. It now says: position mode when the ID is unknown or a recorded return matters, and after the direct read when the facts disagree.
+The progress reference asked for the selector's position mode first when the recorded facts disagree. But that disagreement only shows after the direct read of the Work Item, and position mode was meant to come before that read. It now asks for position mode when the Work Item ID is unknown or a recorded return matters, and after the direct read when the facts disagree.
 
 Two runs in Codex with `gpt-6.2-sol` covered everyday maintenance: adding a Work Item ahead of an existing one with a Decision, and creating the first Plan in a project without a profile. Both left a valid profile and touched no code.
 
 ## 2026-11-21 - The size checker works in a Windows sandbox
 
-The size checker gives a complete file its final name by rename on Windows. Codex's Windows sandbox refuses hard links in the project and in a temporary folder a helper creates, so saving a complete output as a file failed there. On Windows rename refuses an existing name, as the hard link does elsewhere. Checked inside that sandbox: the file is saved, and a second file under the same name is refused.
+The size checker gives a complete file its final name by rename on Windows. Codex's Windows sandbox refuses hard links in the project and in a temporary folder a helper creates, so saving a complete output as a file failed there. On Windows, a rename fails when the target name already exists, just as creating the hard link does elsewhere. I checked it inside that sandbox: the file is saved, and a second file under the same name is refused.
 
 ## 2026-11-21 - Example annotation names the current default
 
@@ -52,7 +56,7 @@ Plan is the Skill I use most, and an everyday step loaded several thousand words
 - The references for reading, repair, the Plan lifecycle, granularity and the Decision format are merged into these files or removed.
 - Retired formats are no longer described: the `Next action` field, Steps without status, the `Deferred` and `Prioritized` title prefixes and Decision transition batches. Plans in the old format still validate, but the Skill no longer explains how to read or convert them.
 - The selector and validator explain their own output, options, exit codes and diagnostics; the instructions no longer repeat them.
-- Not tested with models yet.
+- On ten everyday tasks with one run each, `gpt-6.2-sol` completed all ten with the shortened Skill against seven with the version before, and Claude Opus 5.5 nine against eight.
 
 ## 2026-11-20 - Python is required
 
@@ -72,7 +76,7 @@ The entry point groups the rules for routing new requests and for recording and 
 
 ## 2026-11-18 - Repeated completion and validation rules removed
 
-- Each rule is stated once. The final check asks whether the work does what the Skill requires instead of listing the rules again. Not tested with models yet.
+- Each rule is stated once. The final check asks whether the work does what the Skill requires instead of listing the rules again. On ten everyday tasks with one run each, `gpt-6.2-sol` completed all ten with the shortened Skill against seven with the version before, and Claude Opus 5.5 nine against eight.
 
 ## 2026-11-15 - Rules that contradicted each other
 

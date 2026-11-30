@@ -22,8 +22,8 @@ shows these records on Windows, macOS and Linux.
   criteria.
 - Before the next item starts, the agent checks the current sources and not
   only the record.
-- Progress is recorded as it is observed. Finished means the acceptance was
-  checked.
+- Progress is recorded as it is observed. Finished means the acceptance
+  criteria were checked.
 - Confirmed choices become Decisions. Open questions stay proposals and block
   only the work that depends on them.
 - A bundled validator checks structure and references. It can't tell whether
@@ -51,8 +51,8 @@ doesn't start agents to do the work. New Plans use the language of your task.
 To correct a record, ask "Review and correct PLAN-0001". Without such a
 request, inspection stays read-only. On an explicit cleanup request Plan
 shortens old Plans and Decisions and, if you ask for removal, deletes expired
-or superseded Decisions. Deleting a file needs its contents committed or your
-approval.
+or superseded Decisions. Plan deletes a file only when its contents are
+committed or you approve.
 
 The [authoring guide](scoville-plan/references/authoring.md) has the templates
 if you write Plans by hand.

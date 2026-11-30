@@ -1,6 +1,6 @@
 ---
 name: scoville-plan
-description: Maintain, resume and audit repository Plans, Work Items and Decisions for Scoville Plan requests, work on an existing Work Item in a planning profile with PROJECT_INDEX.md and docs/plans, or explicitly requested durable planning across interruptions. Handle changes to active Plan work. Exclude work that no Work Item covers, that the user did not ask to plan and that finishes in this session; informational questions without retained action; explicit opt-out; and requested transfer prompts, which belong to Handoff.
+description: "Maintain, resume and audit repository Plans, Work Items and Decisions. Use for Scoville Plan requests, work on an existing Work Item, and durable planning the user asks for. Not for work that no Work Item covers and nobody asked to plan."
 compatibility: "Any Agent Skills host with repository read and write access and Python 3.11+. Direct Markdown and YAML planning needs no service or network. Developed for Codex and Claude Code."
 ---
 
@@ -12,6 +12,11 @@ an agent can resume after an interruption, knows what is done and what comes
 next, and finds the choices that were made.
 
 ## When work needs a Plan record
+
+This Skill applies in a planning profile with `PROJECT_INDEX.md` and
+`docs/plans`, and it handles changes to active Plan work. It does not apply to
+an informational question without retained action, after an explicit opt-out,
+or to a requested transfer prompt, which belongs to Handoff.
 
 Use the existing Work Item if it covers the request. Handle uncovered work
 directly when it fits this session, unless the user or project rules call for
