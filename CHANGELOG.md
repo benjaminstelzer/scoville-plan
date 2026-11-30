@@ -12,25 +12,25 @@ The README states the test result in one sentence for Claude Opus 5.5 and Sol.
 
 I rewrote the README. It now says what the Skill does, how to call it, what it needs and where it stops, and leaves out how the suite is built. The Skill itself is unchanged. The requirements name `gpt-6.2-sol` instead of `gpt-6.1-sol`.
 
-## 2026-11-23 - The duplicate-ID advice names the next free ID; a Goal of `[]` is rejected
+## 2026-11-23 - The duplicate-ID advice names the next free ID, a Goal of `[]` is rejected
 
 After a duplicate Work Item ID the validator now names the next free ID itself and says that the marked line is the second occurrence in the file, not necessarily the newer item. The advice of the entry below left the calculation to the agent and could be read as pointing at the older item.
 
 A Goal that holds only `[]` is rejected like an empty one. The earlier advice for an empty Goal had recommended that marker, and a Plan saved that way passed the check without a Goal.
 
-The heading of the entry below said "The Goal rule names no examples". Only the sentence on working conditions lost its examples; I corrected the heading.
+The heading of the entry below said "The Goal rule names no examples". Only the sentence on working conditions lost its examples. I corrected the heading.
 
-## 2026-11-23 - The sentence on working conditions names no examples; validator advice that can be followed
+## 2026-11-23 - The sentence on working conditions names no examples, validator advice that can be followed
 
-The sentence that keeps conditions on the working process out of Goal and Non-goals no longer names examples. The two it named, when work may start and what a session may touch, were the conditions of the test task, so the run after the change showed little. One run with `gpt-6.2-sol` on the sentence without examples created a first Plan from the same request: the result limit stands in Goal, the exclusion in Non-goals, "do not implement yet" appears nowhere, and the limit on what to access stands in the Instructions of both items. That is one run; it fits the sentence and does not prove it.
+The sentence that keeps conditions on the working process out of Goal and Non-goals no longer names examples. The two it named, when work may start and what a session may touch, were the conditions of the test task, so the run after the change showed little. One run with `gpt-6.2-sol` on the sentence without examples created a first Plan from the same request: the result limit stands in Goal, the exclusion in Non-goals, "do not implement yet" appears nowhere, and the limit on what to access stands in the Instructions of both items. That is one run. It fits the sentence and does not prove it.
 
-After a duplicate Work Item ID the validator advised running the next-ID helper, which stops on the same duplicate. It now says to take the ID one above the highest in the Plan. For an empty Goal one helper message advised `[]` while the validator says that Goal needs authored content; both now say the latter. A Decision is deleted only when no kept Decision names it in `superseded_by`. Before, deleting it left the kept Decision without the link the validator requires.
+After a duplicate Work Item ID the validator advised running the next-ID helper, which stops on the same duplicate. It now says to take the ID one above the highest in the Plan. For an empty Goal one helper message advised `[]` while the validator says that Goal needs authored content. Both now say the latter. A Decision is deleted only when no kept Decision names it in `superseded_by`. Before, deleting it left the kept Decision without the link the validator requires.
 
 The size checker names the process ID when a capture was interrupted and its cleanup is unconfirmed, as it already did after a timeout. The delivery reference now says what that ID is for: resolve the state of that process before a rerun.
 
 ## 2026-11-21 - Working conditions stay out of Goal and Non-goals
 
-Goal and Non-goals describe the result. A condition on the working process, such as when work may start or what a session may touch, is neither; where it binds later work it goes into the item's Instructions. In a test run a model had written "do not implement yet" and a limit on that session into Goal and Non-goals of a new Plan. One run with `gpt-6.2-sol` after the change created a first Plan from a request that named a result limit, an exclusion and the same two working conditions: the limit stands in Goal, the exclusion in Non-goals, and the working conditions appear nowhere in the Plan. The defect had appeared in one run, so one clean run fits the sentence and does not prove it.
+Goal and Non-goals describe the result. A condition on the working process, such as when work may start or what a session may touch, is neither. Where it binds later work it goes into the item's Instructions. In a test run a model had written "do not implement yet" and a limit on that session into Goal and Non-goals of a new Plan. One run with `gpt-6.2-sol` after the change created a first Plan from a request that named a result limit, an exclusion and the same two working conditions: the limit stands in Goal, the exclusion in Non-goals, and the working conditions appear nowhere in the Plan. The defect had appeared in one run, so one clean run fits the sentence and does not prove it.
 
 The progress reference asked for the selector's position mode first when the recorded facts disagree. But that disagreement only shows after the direct read of the Work Item, and position mode was meant to come before that read. It now asks for position mode when the Work Item ID is unknown or a recorded return matters, and after the direct read when the facts disagree.
 
@@ -55,7 +55,7 @@ Plan is the Skill I use most, and an everyday step loaded several thousand words
 - The Skill now consists of SKILL.md and four references: authoring (create Plans and Work Items), progress (start, resume, finish), decisions, and maintenance. Maintenance loads for changes to a started item beyond its progress fields and, on request, for repair, cleanup, cancellation, deletion and activating or switching a Plan.
 - The references for reading, repair, the Plan lifecycle, granularity and the Decision format are merged into these files or removed.
 - Retired formats are no longer described: the `Next action` field, Steps without status, the `Deferred` and `Prioritized` title prefixes and Decision transition batches. Plans in the old format still validate, but the Skill no longer explains how to read or convert them.
-- The selector and validator explain their own output, options, exit codes and diagnostics; the instructions no longer repeat them.
+- The selector and validator explain their own output, options, exit codes and diagnostics. The instructions no longer repeat them.
 - On ten everyday tasks with one run each, `gpt-6.2-sol` completed all ten with the shortened Skill against seven with the version before, and Claude Opus 5.5 nine against eight.
 
 ## 2026-11-20 - Python is required
