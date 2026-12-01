@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01 - README checked against Clear Prose
+
+How it works says which file holds what, and that Steps have only a status. Editing from one session at a time is now a limitation of its own, with the reason. The README and its development notes were checked against the rules of Scoville Clear Prose, and the sentences that made a reader go back were rewritten.
+
 ## 2026-11-30 - Shorter description and clearer texts
 
 The description is shorter, because Codex shows a model only about its first 246 characters. The cases it excluded now stand at the start of the Skill. Some sentences in the README and in recent entries are clearer.

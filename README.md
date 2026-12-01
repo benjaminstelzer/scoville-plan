@@ -16,10 +16,11 @@ shows these records on Windows, macOS and Linux.
 
 ## How it works
 
-- Plan keeps a Plan, its Work Items and your Decisions as Markdown files in
-  the repository: `PROJECT_INDEX.md`, `docs/plans` and `docs/decisions`. A
-  Work Item has ordered Steps with a status, dependencies and acceptance
-  criteria.
+- Plan keeps a Plan, its Work Items and your Decisions as Markdown files in the
+repository. Plans and their Work Items are in `docs/plans`, Decisions in
+`docs/decisions`, and `PROJECT_INDEX.md` names the active Plan. A Work Item has
+a status, dependencies, acceptance criteria and ordered Steps, each with a
+status.
 - Before the next item starts, the agent checks the current sources and not
   only the record.
 - Progress is recorded as it is observed. Finished means the acceptance
@@ -28,7 +29,6 @@ shows these records on Windows, macOS and Linux.
   only the work that depends on them.
 - A bundled validator checks structure and references. It can't tell whether
   an acceptance result is true.
-- Edit Plan records from one session at a time.
 
 ## What it costs
 
@@ -49,7 +49,7 @@ an unknown would materially change the solution. It writes the records and
 doesn't start agents to do the work. New Plans use the language of your task.
 
 To correct a record, ask "Review and correct PLAN-0001". Without such a
-request, inspection stays read-only. On an explicit cleanup request Plan
+request, Plan reads the records and changes nothing. On an explicit cleanup request Plan
 shortens old Plans and Decisions and, if you ask for removal, deletes expired
 or superseded Decisions. Plan deletes a file only when its contents are
 committed or you approve.
@@ -80,15 +80,20 @@ The host needs write access to its Skills directory. The
 that is. This Skill works on its own. The other Scoville Skills are in the
 [Scoville Suite](https://github.com/benjaminstelzer/scoville-suite).
 
+## Limitations
+
+- Edit Plan records from one session at a time. The files carry no lock, so
+  an edit from a second session at the same time is lost without a warning.
+
 ## Background
 
 Long-running projects shaped Plan. As the records grew, keeping every old note
-became a problem of its own, so maintenance became part of the design: keep
+became a problem of its own. So maintenance became part of the design: it keeps
 current decisions and accepted results without turning routine updates into
 more work.
 
-On ten everyday planning tasks, `gpt-6.2-sol` completed all ten with Plan and
-Claude Opus 5.5 nine, with one run per task.
+On ten everyday planning tasks with Plan, `gpt-6.2-sol` completed all ten and
+Claude Opus 5.5 completed nine, with one run per task.
 
 The [full instructions](https://github.com/benjaminstelzer/scoville-plan/blob/main/scoville-plan/SKILL.md) are what the agent reads.
 Sources: the [Agent Skills specification](https://agentskills.io/specification),
